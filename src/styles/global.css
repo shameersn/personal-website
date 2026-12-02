@@ -109,14 +109,15 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: var(
 /* Motion. Only transform and opacity, under 600 ms.
    Idea: the page is drawn the way an architect draws. Rules draw in from the left
    like a pen stroke, and the system diagram is put together one layer at a time. */
-:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Soft ease-out: slows down gently instead of snapping into place. */
+:root { --ease-out: cubic-bezier(0.33, 1, 0.68, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes flow { to { stroke-dashoffset: -28; } }
-.rise { animation: rise .6s var(--ease-out) both; }
-.rise2 { animation: rise .6s var(--ease-out) .12s both; }
-.flow { stroke-dasharray: 8 6; animation: flow 1.4s linear 5; }
+.rise { animation: rise .58s var(--ease-out) .1s both; }
+.rise2 { animation: rise .58s var(--ease-out) .3s both; }
+.flow { stroke-dasharray: 8 6; animation: flow 2.2s linear 5; }
 /* Fade in on scroll. Text stays visible when JavaScript is off. */
-.js .reveal { opacity: 0; transition: opacity .5s var(--ease-out); }
+.js .reveal { opacity: 0; transition: opacity .58s var(--ease-out); }
 .js .reveal.in { opacity: 1; }
 
 /* Rules that draw in. Add class "rule" to a block, and set --i for its place in the list. */
@@ -126,23 +127,23 @@ a.card:hover, .card.lift:hover { transform: translateY(-3px); border-color: var(
   transform-origin: left center;
 }
 .js .reveal .rule::before { transform: scaleX(0); }
-.js .reveal.in .rule::before { transform: none; transition: transform .55s var(--ease-out) calc(var(--i, 0) * 60ms + 120ms); }
+.js .reveal.in .rule::before { transform: none; transition: transform .58s var(--ease-out) calc(var(--i, 0) * 90ms + 200ms); }
 
 /* Children of a list come in one after another. */
-.js .reveal .stagger > * { opacity: 0; transform: translateY(8px); }
-.js .reveal.in .stagger > * { opacity: 1; transform: none; transition: opacity .45s var(--ease-out), transform .45s var(--ease-out), border-color .2s ease; }
-.js .reveal.in .stagger > :nth-child(2) { transition-delay: 80ms, 80ms, 0s; }
-.js .reveal.in .stagger > :nth-child(3) { transition-delay: 160ms, 160ms, 0s; }
-.js .reveal.in .stagger > :nth-child(n+4) { transition-delay: 240ms, 240ms, 0s; }
+.js .reveal .stagger > * { opacity: 0; transform: translateY(4px); }
+.js .reveal.in .stagger > * { opacity: 1; transform: none; transition: opacity .56s var(--ease-out), transform .56s var(--ease-out), border-color .2s ease; }
+.js .reveal.in .stagger > :nth-child(2) { transition-delay: 120ms, 120ms, 0s; }
+.js .reveal.in .stagger > :nth-child(3) { transition-delay: 240ms, 240ms, 0s; }
+.js .reveal.in .stagger > :nth-child(n+4) { transition-delay: 360ms, 360ms, 0s; }
 .js .reveal.in .stagger > a.card:hover { transform: translateY(-3px); transition-delay: 0s; }
 
 /* Page to page: a short cross-fade. The header stays in place. Browsers without support just load the page. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root) { animation: vt-out .18s ease-in both; }
-::view-transition-new(root) { animation: vt-in .32s var(--ease-out) both; }
+::view-transition-old(root) { animation: vt-out .25s ease-in-out both; }
+::view-transition-new(root) { animation: vt-in .45s var(--ease-out) both; }
 @keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes vt-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

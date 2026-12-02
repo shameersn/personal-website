@@ -89,12 +89,12 @@ const initialText = layers.find((l) => l.id === initial)!.text;
 
   /* On load the system is put together one layer at a time, in the same order as the buttons.
      Then the wires appear, and the laterite line from Services to AI starts to flow. */
-  @keyframes place { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes place { from { opacity: 0; transform: translateY(-3px); } }
   @keyframes wire { from { opacity: 0; } }
-  :global(.js) .ly { transform-box: fill-box; animation: place .38s var(--ease-out) calc(var(--i) * 70ms + 250ms) both; }
-  :global(.js) .ly-lines { animation-name: wire; animation-duration: .4s; }
-  :global(.js) .ly-flow { animation: wire .3s ease-out .95s both, flow 1.4s linear 1.25s 5; }
-  .caption.swap { animation: wire .22s ease-out; }
+  :global(.js) .ly { transform-box: fill-box; animation: place .56s var(--ease-out) calc(var(--i) * 120ms + 450ms) both; }
+  :global(.js) .ly-lines { animation-name: wire; animation-duration: .58s; }
+  :global(.js) .ly-flow { animation: wire .5s ease-out 1.7s both, flow 2.2s linear 2.1s 5; }
+  .caption.swap { animation: wire .35s ease-out; }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .ly, :global(.js) .ly-lines, :global(.js) .ly-flow, .caption.swap { animation: none; }
   }
