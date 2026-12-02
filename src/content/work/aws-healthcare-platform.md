@@ -28,13 +28,13 @@ list:
   text: I designed the AWS platform for a care app on web and mobile. Six years on, it still runs on that design and goes through SOC 2 and HIPAA audits.
 ---
 
-<p class="label accent">01 · THE PROBLEM</p>
+<p class="label accent">The problem</p>
 
 ## A small team needed a platform that could pass a health-data audit
 
 The product had a web app, a mobile app and a growing set of features. Patient data meant strict rules on access, encryption and logging. The team was small, so the system had to be simple to run.
 
-<p class="label accent">02 · WHAT I DID</p>
+<p class="label accent">What I did</p>
 
 ## Split the work into small services on AWS
 

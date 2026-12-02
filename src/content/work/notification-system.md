@@ -28,13 +28,13 @@ list:
   text: "I designed how a healthcare app sends its emails and handles audio and video calls, using SNS, SQS, Lambda, SES and Twilio."
 ---
 
-<p class="label accent">01 · THE PROBLEM</p>
+<p class="label accent">The problem</p>
 
 ## Messages had to be reliable and easy to scale
 
 A healthcare app sends a lot of messages, and people depend on them. The design had to handle busy times without losing messages, and the app also needed audio and video calls.
 
-<p class="label accent">02 · WHAT I DID</p>
+<p class="label accent">What I did</p>
 
 ## Events, queues and small workers
 

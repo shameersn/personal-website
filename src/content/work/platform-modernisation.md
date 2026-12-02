@@ -28,7 +28,7 @@ list:
   text: I led a team of 20 through version 2.0 of six React portals and a mobile app, and set up the data layer for more load.
 ---
 
-<p class="label accent">01 · THE PROBLEM</p>
+<p class="label accent">The problem</p>
 
 ## A big system with years of technical debt
 
@@ -36,7 +36,7 @@ The platform had six web portals, a mobile app and one large Node.js backend wit
 
 The team had to keep shipping features while fixing the foundations underneath.
 
-<p class="label accent">02 · WHAT I DID</p>
+<p class="label accent">What I did</p>
 
 ## Fix the foundations while still shipping
 
