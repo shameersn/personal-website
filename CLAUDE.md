@@ -8,7 +8,9 @@ This is a fresh build. Do not reuse the old site's code or template ("Meridian")
 ## Source of truth
 
 - `design-handoff/design/reference-html/` has the approved pages as plain HTML.
-  Match their layout, spacing, colours and copy.
+  Their copy is final. Layout may move away from them where it removes generic
+  "AI template" patterns (agreed Dec 2026): no eyebrow/kicker labels above headings,
+  no numbered section labels (01 · …), no grids of same-size icon cards as the main structure.
   Pages: index, services, work (list), three case studies (work-*.html), about.
   Every page uses the same header and footer as index.html.
 - `design-handoff/design/screenshots/` shows how each page must look:
@@ -68,7 +70,11 @@ public/
   Clicking one gives that layer's boxes a laterite stroke (#A8421D, width 3) and changes the caption.
   The texts are in a comment at the top of `reference-html/index.html`. Default: AI.
   Buttons use `aria-pressed`. Must work with the keyboard.
-- Hero text fades up once on load. Cards lift 3 px on hover.
+- Motion idea: the page is drawn the way an architect draws. Rules (timeline, steps, services)
+  draw in from the left like a pen stroke. The system diagram is put together one layer at a time
+  on load, in button order, then the wires appear and the laterite line starts to flow.
+- Hero text fades up once on load. Cards lift 3 px on hover. Case cards come in one after another.
+- Page-to-page: CSS cross-document view transition (short cross-fade, header stays). No JS router.
 - The laterite line from Services to the AI layer flows 5 times, then stops.
 - Sections fade in once on scroll (IntersectionObserver).
 - Only animate `transform` and `opacity`, under 600 ms.

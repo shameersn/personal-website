@@ -17,6 +17,7 @@ stats:
   - { value: Email + calls, caption: "one design for messages, audio and video" }
 ctaTitle: Need reliable notifications or real-time calls? Happy to talk it through.
 tags: [SNS · SQS, LAMBDA, TWILIO]
+layers: [clients, services, data, events]
 home:
   label: CASE STUDY · HEALTHCARE
   title: A notification system on AWS
@@ -28,13 +29,13 @@ list:
   text: "I designed how a healthcare app sends its emails and handles audio and video calls, using SNS, SQS, Lambda, SES and Twilio."
 ---
 
-<p class="label accent">01 · THE PROBLEM</p>
+<p class="label accent">The problem</p>
 
 ## Messages had to be reliable and easy to scale
 
 A healthcare app sends a lot of messages, and people depend on them. The design had to handle busy times without losing messages, and the app also needed audio and video calls.
 
-<p class="label accent">02 · WHAT I DID</p>
+<p class="label accent">What I did</p>
 
 ## Events, queues and small workers
 

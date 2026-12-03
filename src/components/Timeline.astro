@@ -12,7 +12,7 @@ const jobs = [
 ---
 <ol class="timeline">
   {jobs.map((j, i) => (
-    <li>
+    <li class="rule" style={`--i: ${i}`}>
       <span class:list={['when', { now: i === 0 }]}>{j.when}</span>
       <span><strong>{j.role}</strong><br /><span class="muted">{j.text}</span></span>
     </li>
@@ -21,7 +21,9 @@ const jobs = [
 
 <style>
   .timeline { list-style: none; display: flex; flex-direction: column; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 18px 0; }
+  li.rule::before { background: var(--line); }
+  li.rule:first-child::before { background: var(--ink); }
   li:last-child { border-bottom: 1px solid var(--line); }
   .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
   .when.now { color: var(--laterite); }

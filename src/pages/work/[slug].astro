@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import SystemDiagram from '../../components/SystemDiagram.astro';
 import DiagramAws from '../../components/DiagramAws.astro';
 import DiagramModernisation from '../../components/DiagramModernisation.astro';
 import DiagramNotification from '../../components/DiagramNotification.astro';
@@ -37,6 +38,10 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
     </dl>
   </section>
 
+  <section class="container narrow where reveal" aria-label="Where this project sits in the system">
+    <SystemDiagram lit={d.layers} />
+  </section>
+
   <section class="container narrow prose reveal">
     <Content />
     <figure class="diagram-fig">
@@ -46,7 +51,7 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
   </section>
 
   <section class="container narrow result reveal" aria-labelledby="result-h">
-    <p class="label accent">03 · THE RESULT</p>
+    <p class="label accent">The result</p>
     <h2 id="result-h" class="h2-sm">{d.resultHeading}</h2>
     <div class="stats">
       {d.stats.map((s) => (
@@ -62,6 +67,7 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
   .narrow { max-width: 880px; }
   .head { padding-top: 72px; padding-bottom: 48px; }
   .facts { padding-bottom: 56px; }
+  .where { padding-bottom: 56px; }
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   dl > div { padding: 20px 16px 20px 0; }
   dd { margin: 4px 0 0; font-weight: 600; }
@@ -76,6 +82,16 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
   .result { padding-bottom: 72px; display: flex; flex-direction: column; gap: 16px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; }
   .stats > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  /* Section names (The problem, What I did, The result) sit in the left margin on wide screens, beside their heading. */
+  .prose :global(p.label.accent), .result .label.accent { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  @media (min-width: 1180px) {
+    .prose, .result { position: relative; }
+    .prose :global(p.label.accent), .result .label.accent { position: absolute; left: -136px; width: 136px; margin-top: 64px; padding-right: 24px; }
+    .prose :global(p.label.accent + h2) { margin-top: 56px; }
+    .prose :global(p.label.accent:first-child) { margin-top: 8px; }
+    .prose :global(p.label.accent:first-child + h2) { margin-top: 0; }
+    .result .label.accent { margin-top: 6px; }
+  }
   .num { font-size: 36px; line-height: 40px; font-weight: 700; }
   .num.hot { color: var(--laterite); }
   @media (max-width: 720px) { .head { padding-top: 48px; } .result { padding-bottom: 56px; } }
