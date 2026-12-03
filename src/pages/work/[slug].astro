@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import SystemDiagram from '../../components/SystemDiagram.astro';
 import DiagramAws from '../../components/DiagramAws.astro';
 import DiagramModernisation from '../../components/DiagramModernisation.astro';
 import DiagramNotification from '../../components/DiagramNotification.astro';
@@ -37,6 +38,10 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
     </dl>
   </section>
 
+  <section class="container narrow where reveal" aria-label="Where this project sits in the system">
+    <SystemDiagram lit={d.layers} />
+  </section>
+
   <section class="container narrow prose reveal">
     <Content />
     <figure class="diagram-fig">
@@ -62,6 +67,7 @@ const Diagram = diagrams[entry.id as keyof typeof diagrams];
   .narrow { max-width: 880px; }
   .head { padding-top: 72px; padding-bottom: 48px; }
   .facts { padding-bottom: 56px; }
+  .where { padding-bottom: 56px; }
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   dl > div { padding: 20px 16px 20px 0; }
   dd { margin: 4px 0 0; font-weight: 600; }

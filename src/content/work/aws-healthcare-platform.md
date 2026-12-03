@@ -17,6 +17,7 @@ stats:
   - { value: 4 services, caption: small enough for a small team to run }
 ctaTitle: Working on something similar? Happy to talk it through.
 tags: [AWS ECS, NODE.JS, REACT NATIVE]
+layers: [clients, edge, services, data, events, ops]
 home:
   label: CASE STUDY · HEALTHCARE
   title: An AWS platform that has run for 6 years

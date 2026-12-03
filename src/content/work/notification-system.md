@@ -17,6 +17,7 @@ stats:
   - { value: Email + calls, caption: "one design for messages, audio and video" }
 ctaTitle: Need reliable notifications or real-time calls? Happy to talk it through.
 tags: [SNS · SQS, LAMBDA, TWILIO]
+layers: [clients, services, data, events]
 home:
   label: CASE STUDY · HEALTHCARE
   title: A notification system on AWS

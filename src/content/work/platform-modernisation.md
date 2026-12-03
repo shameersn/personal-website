@@ -17,6 +17,7 @@ stats:
   - { value: 4 clusters, caption: "Cassandra, Kafka, MongoDB, Elasticsearch" }
 ctaTitle: Have a large system that needs a clean-up? Happy to talk it through.
 tags: [REACT, KAFKA, CASSANDRA]
+layers: [clients, services, data, events]
 home:
   label: CASE STUDY · WORKFORCE PLATFORM
   title: Modernising a 700-API platform

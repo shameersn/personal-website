@@ -15,6 +15,8 @@ const work = defineCollection({
     stats: z.array(z.object({ value: z.string(), caption: z.string(), hot: z.boolean().default(false) })),
     ctaTitle: z.string(),
     tags: z.array(z.string()),
+    // Layers of the home-page system diagram this project touched (lit on the case page).
+    layers: z.array(z.enum(['clients', 'edge', 'services', 'data', 'events', 'ai', 'ops'])),
     home: z.object({ label: z.string(), title: z.string(), text: z.string() }),
     list: z.object({ label: z.string(), title: z.string(), dates: z.string(), text: z.string() }),
   }),
